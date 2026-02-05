@@ -1,0 +1,52 @@
+{
+	"name": "opentaste",
+	"version": "0.0.1",
+	"description": "OpenTaste CLI to manage CommandCode taste",
+	"type": "module",
+	"main": "dist/index.mjs",
+	"bin": {
+		"opentaste": "dist/index.mjs"
+	},
+	"scripts": {
+		"build": "tsup",
+		"build:obfuscated": "tsup --config tsup.config.obfuscated.ts",
+		"build:balanced": "tsup --config tsup.config.balanced.ts",
+		"dev": "tsup --watch",
+		"typecheck": "tsc --noEmit",
+		"prepublishOnly": "pnpm run build:obfuscated",
+		"publish:prod": "pnpm run build:obfuscated && npm publish --access public"
+	},
+	"keywords": [
+		"opentaste",
+		"ai",
+		"coding-agent",
+		"langbase",
+		"command-code",
+		"developer-tools",
+		"cli"
+	],
+	"author": {
+		"name": "Command Code",
+		"url": "https://commandcode.ai/docs"
+	},
+	"license": "UNLICENSED",
+	"files": [
+		"dist",
+		"README.md"
+	],
+	"private": false,
+	"publishConfig": {
+		"access": "public"
+	},
+	"packageManager": "pnpm@10.8.1",
+	"dependencies": {
+		"command-code": "latest",
+		"commander": "^14.0.0",
+		"find-up": "^7.0.0"
+	},
+	"devDependencies": {
+		"@types/node": "^24.2.0",
+		"tsup": "^8.5.0",
+		"typescript": "^5.9.2"
+	}
+}
